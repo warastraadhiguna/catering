@@ -12,13 +12,16 @@ return new class () extends Migration {
     {
         Schema::create('equipment_sets', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('equipment_id')->unsigned();
-            $table->bigInteger('service_type_id')->unsigned();
+            $table->foreignId('equipment_id')
+                ->nullable()
+                ->constrained('equipment')
+                ->nullOnDelete();
+            $table->foreignId('service_type_id')
+                ->nullable()
+                ->constrained('service_types')
+                ->nullOnDelete();
             $table->smallInteger('default_quantity')->default(1);
             $table->timestamps();
-
-            $table->foreign('equipment_id')->references('id')->on('equipment')->onDelete('set null');
-            $table->foreign('service_type_id')->references('id')->on('service_types')->onDelete('set null');
         });
     }
 

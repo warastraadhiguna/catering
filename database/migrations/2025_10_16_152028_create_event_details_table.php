@@ -12,14 +12,17 @@ return new class () extends Migration {
     {
         Schema::create('event_details', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('event_id')->unsigned();
-            $table->bigInteger('service_type_id')->unsigned();
+            $table->foreignId('event_id')
+                ->nullable()
+                ->constrained('events')
+                ->nullOnDelete();
+            $table->foreignId('service_type_id')
+                ->nullable()
+                ->constrained('service_types')
+                ->nullOnDelete();
             $table->text('note')->nullable();
             $table->smallInteger('quantity')->default(1);
             $table->timestamps();
-
-            $table->foreign('event_id')->references('id')->on('events')->onDelete('set null');
-            $table->foreign('service_type_id')->references('id')->on('service_types')->onDelete('set null');
         });
     }
 

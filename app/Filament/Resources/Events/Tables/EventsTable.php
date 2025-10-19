@@ -19,11 +19,6 @@ class EventsTable
     {
         return $table
             ->recordUrl(fn ($record) => null)
-            ->modifyQueryUsing(
-                fn (EloquentBuilder $query) => $query
-                    ->orderByDesc('event_date')
-                    ->orderByDesc('is_active')
-            )
             ->columns([
                 TextColumn::make('name')->label('Nama')->searchable(),
                 TextColumn::make('event_date')

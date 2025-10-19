@@ -49,6 +49,9 @@ class ListEventEquipmentDetails extends ListRecords
         }
 
         return static::getResource()::getEloquentQuery()
+            ->leftJoin('equipment', 'equipment.id', '=', 'event_equipment_details.equipment_id')
+            ->orderBy('equipment.name')
+            ->select('event_equipment_details.*')
             ->where('event_detail_id', $this->eventDetailId);
     }
 
@@ -65,7 +68,7 @@ class ListEventEquipmentDetails extends ListRecords
             return $eventDetailId;
         }
 
-        $queryEventId = request()->input('query.event_detail_id');
+        $queryEventId = request()->input('event_detail_id');
 
         return $queryEventId !== null ? (int) $queryEventId : null;
     }

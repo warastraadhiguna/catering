@@ -21,12 +21,6 @@ class EventDetailsTable
         return $table
             ->recordUrl(fn ($record) => null)
             ->paginated(false)
-            ->query(
-                EventDetail::query()
-                    ->leftJoin('service_types', 'service_types.id', '=', 'event_details.service_type_id')
-                    ->select('event_details.*')
-                    ->orderBy('service_types.name')
-            )
             ->columns([
                 TextColumn::make('serviceType.name')
                     ->label('Jenis')

@@ -57,7 +57,9 @@ class EventResource extends Resource
             $query->where('is_active', 1);
         }
 
-        return $query;
+        return $query
+            ->orderByDesc('is_active')
+            ->orderByDesc('event_date');
     }
 
 }
